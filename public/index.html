@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>매치 러시</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="home" class="screen">
+    <h1>매치 러시</h1>
+    <p class="sub">내 카드와 가운데 카드에 <b>딱 하나</b> 있는 같은 그림을 먼저 누르세요.</p>
+    <label>닉네임 <input id="name" maxlength="12" placeholder="닉네임"></label>
+    <button id="create" class="primary">방 만들기</button>
+    <div class="join">
+      <input id="code" maxlength="4" placeholder="방 코드" autocapitalize="characters">
+      <button id="join">입장</button>
+    </div>
+    <p id="home-err" class="err"></p>
+  </section>
+
+  <section id="lobby" class="screen" hidden>
+    <h2>방 코드 <span id="lobby-code" class="code"></span></h2>
+    <button id="copy" class="link">초대 링크 복사</button>
+    <ul id="lobby-players" class="players"></ul>
+    <p id="lobby-hint" class="sub"></p>
+    <button id="start" class="primary" hidden>게임 시작</button>
+    <button id="leave" class="link">나가기</button>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <header class="bar">
+      <span>남은 카드 <b id="remaining"></b></span>
+      <ul id="scores" class="scores"></ul>
+    </header>
+    <div class="label">가운데</div>
+    <div id="center" class="card"></div>
+    <div id="banner" class="banner"></div>
+    <div class="label">내 카드</div>
+    <div id="mine" class="card mine"><div id="lock" class="lock" hidden>잠깐!</div></div>
+  </section>
+
+  <section id="over" class="screen" hidden>
+    <h2>게임 종료</h2>
+    <ol id="ranking" class="ranking"></ol>
+    <button id="again" class="primary" hidden>로비로</button>
+    <p id="over-hint" class="sub"></p>
+  </section>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
